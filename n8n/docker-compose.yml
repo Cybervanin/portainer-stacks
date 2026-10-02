@@ -1,0 +1,19 @@
+services:
+  n8n:
+    hostname: n8n
+    container_name: n8n-portainer
+    image: docker.io/n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    volumes:
+      - /home/cybervanin/DATA/AppData/n8n:/home/node/.n8n
+    networks:
+      - evolution-api_go_default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - stack.env
+
+networks:
+  evolution-api_go_default:
+    external: true
